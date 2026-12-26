@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" font-family="Lexend, Trebuchet MS, Segoe UI, sans-serif">
+<rect width="460" height="340" rx="22" fill="#17132f"/>
+<path d="M177.4 66.0L219.7 73.3L195.8 92.7L153.5 85.3z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M105.6 261.9L148.0 269.3L148.0 223.3L105.6 215.9z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M304.4 226.1L304.4 180.1L280.4 199.4L280.4 245.4z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M153.5 85.3L195.8 92.7L171.9 112.0L129.6 104.6z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M105.6 215.9L148.0 223.3L148.0 177.3L105.6 169.9z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M280.4 245.4L280.4 199.4L256.5 218.7L256.5 264.7z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M129.6 104.6L171.9 112.0L148.0 131.3L105.6 123.9z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M105.6 169.9L148.0 177.3L148.0 131.3L105.6 123.9z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M256.5 264.7L256.5 218.7L232.6 238.0L232.6 284.0z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M219.7 73.3L262.0 80.7L238.1 100.0L195.8 92.7z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M148.0 269.3L190.3 276.7L190.3 230.7L148.0 223.3z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M304.4 180.1L304.4 134.1L280.4 153.4L280.4 199.4z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M195.8 92.7L238.1 100.0L214.2 119.3L171.9 112.0z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M148.0 223.3L190.3 230.7L190.3 184.7L148.0 177.3z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M280.4 199.4L280.4 153.4L256.5 172.7L256.5 218.7z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M171.9 112.0L214.2 119.3L190.3 138.7L148.0 131.3z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M148.0 177.3L190.3 184.7L190.3 138.7L148.0 131.3z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M256.5 218.7L256.5 172.7L232.6 192.0L232.6 238.0z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M262.0 80.7L304.4 88.1L280.4 107.4L238.1 100.0z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190.3 276.7L232.6 284.0L232.6 238.0L190.3 230.7z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M304.4 134.1L304.4 88.1L280.4 107.4L280.4 153.4z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M238.1 100.0L280.4 107.4L256.5 126.7L214.2 119.3z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190.3 230.7L232.6 238.0L232.6 192.0L190.3 184.7z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M280.4 153.4L280.4 107.4L256.5 126.7L256.5 172.7z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M214.2 119.3L256.5 126.7L232.6 146.0L190.3 138.7z" fill="#f7f5ef" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190.3 184.7L232.6 192.0L232.6 146.0L190.3 138.7z" fill="#12a150" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M256.5 172.7L256.5 126.7L232.6 146.0L232.6 192.0z" fill="#d8262f" stroke="#17161d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M268.5 186.0L342.3 198.9" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M353.1 200.8L338.3 189.8L335.5 206.1z" fill="#ffd166"/>
+<text x="363.12" y="206.76" font-size="19" fill="#ffd166" font-weight="700" text-anchor="start">x: right</text>
+<path d="M205.0 106.0L205.0 48.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M205.0 37.0L196.8 53.5L213.2 53.5z" fill="#ffd166"/>
+<text x="221.0" y="45.0" font-size="19" fill="#ffd166" font-weight="700" text-anchor="start">y: up</text>
+<path d="M169.1 204.0L115.5 247.3" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M106.9 254.2L124.9 250.3L114.6 237.4z" fill="#ffd166"/>
+<text x="116.92800000000001" y="286.212" font-size="19" fill="#ffd166" font-weight="700" text-anchor="middle">z: towards you</text>
+<circle cx="232.6" cy="146.0" r="9" fill="#ffd166" stroke="#2a1d05" stroke-width="3"/>
+<path d="M239.6 155.0L318 262" stroke="#d3cbea" stroke-width="2.5" stroke-dasharray="5 5"/>
+<text x="326" y="276" font-size="18" fill="#fbf7ee" font-weight="600" text-anchor="start">this corner</text>
+<text x="326" y="299" font-size="18" fill="#d3cbea" font-weight="400" text-anchor="start">is at 2, 2, 2</text>
+</svg>

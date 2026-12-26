@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 382" font-family="Lexend, Trebuchet MS, Segoe UI, sans-serif">
+<rect width="460" height="382" rx="22" fill="#17132f"/>
+<rect x="60" y="22" width="340" height="74" rx="16" fill="#40376e"/>
+<text x="230.0" y="55.0" font-size="21" fill="#fbf7ee" font-weight="700" text-anchor="middle">You</text>
+<text x="230.0" y="79.0" font-size="17" fill="#d3cbea" font-weight="400" text-anchor="middle">a finger, a key or a button</text>
+<path d="M230.0 102.0L230.0 137.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M230.0 148.0L238.2 131.5L221.8 131.5z" fill="#ffd166"/>
+<text x="248" y="132" font-size="17" fill="#ffd166" font-weight="600" text-anchor="start">a move, such as R</text>
+<rect x="60" y="154" width="340" height="74" rx="16" fill="#ffd166"/>
+<text x="230.0" y="187.0" font-size="21" fill="#2a1d05" font-weight="700" text-anchor="middle">Engine</text>
+<text x="230.0" y="211.0" font-size="17" fill="#2a1d05" font-weight="400" text-anchor="middle">changes the list of pieces</text>
+<path d="M230.0 234.0L230.0 269.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M230.0 280.0L238.2 263.5L221.8 263.5z" fill="#ffd166"/>
+<text x="248" y="264" font-size="17" fill="#ffd166" font-weight="600" text-anchor="start">the new list</text>
+<rect x="60" y="286" width="340" height="74" rx="16" fill="#40376e"/>
+<text x="230.0" y="319.0" font-size="21" fill="#fbf7ee" font-weight="700" text-anchor="middle">View</text>
+<text x="230.0" y="343.0" font-size="17" fill="#d3cbea" font-weight="400" text-anchor="middle">draws the list on your screen</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 528" font-family="Lexend, Trebuchet MS, Segoe UI, sans-serif">
+<rect width="460" height="528" rx="22" fill="#17132f"/>
+<rect x="20" y="20" width="130" height="66" rx="16" fill="#ffd166"/>
+<text x="85.0" y="49.0" font-size="19" fill="#2a1d05" font-weight="700" text-anchor="middle">my-stuff</text>
+<text x="85.0" y="73.0" font-size="15.5" fill="#2a1d05" font-weight="400" text-anchor="middle">your files</text>
+<path d="M155.0 53.0L166.0 53.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M177.0 53.0L160.5 44.8L160.5 61.2z" fill="#ffd166"/>
+<rect x="182" y="20" width="110" height="66" rx="16" fill="#40376e"/>
+<text x="237.0" y="49.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">builder</text>
+<text x="237.0" y="73.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">reads them</text>
+<path d="M297.0 53.0L308.0 53.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M319.0 53.0L302.5 44.8L302.5 61.2z" fill="#ffd166"/>
+<rect x="324" y="20" width="116" height="66" rx="16" fill="#40376e"/>
+<text x="382.0" y="49.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">ui</text>
+<text x="382.0" y="73.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">the screens</text>
+<path d="M382.0 91.0L382.0 105.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M382.0 116.0L390.2 99.5L373.8 99.5z" fill="#ffd166"/>
+<rect x="10" y="120" width="440" height="92" rx="20" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 6"/>
+<rect x="22" y="133" width="124" height="66" rx="16" fill="#40376e"/>
+<text x="84.0" y="162.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">controls</text>
+<text x="84.0" y="186.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">mouse, keys</text>
+<path d="M150.0 166.0L157.0 166.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M168.0 166.0L151.5 157.8L151.5 174.2z" fill="#ffd166"/>
+<rect x="172" y="133" width="116" height="66" rx="16" fill="#40376e"/>
+<text x="230.0" y="162.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">engine</text>
+<text x="230.0" y="186.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">the cube</text>
+<path d="M292.0 166.0L299.0 166.0" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<path d="M310.0 166.0L293.5 157.8L293.5 174.2z" fill="#ffd166"/>
+<rect x="314" y="133" width="124" height="66" rx="16" fill="#40376e"/>
+<text x="376.0" y="162.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">view</text>
+<text x="376.0" y="186.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">draws it</text>
+<rect x="20" y="230" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="122.5" y="257.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">lessons</text>
+<text x="122.5" y="281.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">levels and hints</text>
+<rect x="235" y="230" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="337.5" y="257.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">solver</text>
+<text x="337.5" y="281.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">finds the way</text>
+<rect x="20" y="302" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="122.5" y="329.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">coach</text>
+<text x="122.5" y="353.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">looks back</text>
+<rect x="235" y="302" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="337.5" y="329.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">words</text>
+<text x="337.5" y="353.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">the Word Cube</text>
+<rect x="20" y="374" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="122.5" y="401.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">challenge</text>
+<text x="122.5" y="425.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">timed tests</text>
+<rect x="235" y="374" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="337.5" y="401.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">prizes</text>
+<text x="337.5" y="425.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">badges, themes</text>
+<rect x="20" y="446" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="122.5" y="473.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">audio</text>
+<text x="122.5" y="497.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">sounds</text>
+<rect x="235" y="446" width="205" height="62" rx="16" fill="#40376e"/>
+<text x="337.5" y="473.0" font-size="19" fill="#fbf7ee" font-weight="700" text-anchor="middle">storage</text>
+<text x="337.5" y="497.0" font-size="15.5" fill="#d3cbea" font-weight="400" text-anchor="middle">saves the game</text>
+</svg>
