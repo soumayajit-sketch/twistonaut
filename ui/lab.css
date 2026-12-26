@@ -1,0 +1,54 @@
+/* The Builder's Lab, and the guides that open from it. */
+#lab-screen, #guide-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 660px); }
+#lab-screen .cube-space, #guide-screen .cube-space { grid-area: 1 / 1; }
+#lab-guide { margin: 14px 0 6px; }
+#lab-guide .zib { width: 84px; height: 91px; }
+#lab-top { margin: 14px 0; }
+#lab-try { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#lab-try input { flex: 1 1 14rem; }
+#lab-try .choices { margin: 0; }
+#lab-answer:empty { display: none; }
+#lab-answer { color: var(--star); }
+
+#lab-files, .rows, .problems { list-style: none; margin: 0; padding: 0; }
+#lab-files { display: grid; gap: 12px; }
+.file { background: #17132f; border-radius: 18px; padding: 14px 16px; }
+.file-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
+.file h3 { margin: 0; }
+.file .state { display: flex; align-items: center; gap: 6px; }
+.file .state svg { width: 18px; height: 18px; }
+.file .fine { color: var(--quiet-ink); }
+.file .care, .problems { color: var(--star); }
+.problems { display: grid; gap: 6px; margin: 10px 0; }
+.problems li { overflow-wrap: anywhere; }
+.file > code { display: block; font-size: .9rem; color: var(--quiet-ink); }
+.file > button { margin-top: 10px; }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 0; border-top: 1px solid #40376e; }
+.rows li:first-child { margin-top: 10px; }
+.rows .words { flex: 1 1 5rem; display: grid; }
+.rows .words span { font-size: .92rem; color: var(--quiet-ink); }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 600; border-radius: 10px; }
+summary::before { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: -45deg; transition: rotate .15s; margin: 0 5px; }
+[open] > summary::before { rotate: 45deg; }
+.lines { margin: 0 0 10px; }
+.file details p { margin: 4px 0; }
+
+#guide-content { padding-top: 8px; }
+#guide-content h3 { font-size: 1.25rem; margin: 26px 0 8px; }
+#guide-content h4 { font-size: 1.05rem; margin: 18px 0 6px; }
+#guide-content li { margin: 5px 0; }
+#guide-content ul, #guide-content ol { padding-left: 1.5rem; margin: 6px 0 12px; }
+#guide-content img { display: block; width: min(100%, 520px); margin: 14px auto; border-radius: 16px; }
+#guide-content details { background: #17132f; border-radius: 16px; padding: 4px 16px; margin: 10px 0; }
+code { font-family: ui-monospace, Consolas, Menlo, monospace; font-size: .95em; }
+#guide-content :not(pre) > code { background: #17132f; border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+pre { background: #0f0c22; border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-size: .88rem; line-height: 1.6; margin: 10px 0 14px; }
+
+@media (max-width: 820px) and (orientation: portrait) {
+  #lab-screen, #guide-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: 18vh minmax(0, 1fr); }
+  #lab-screen .panel, #guide-screen .panel { grid-area: 2 / 1; }
+  #guide-screen { grid-template-rows: 0 minmax(0, 1fr); row-gap: 0; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #lab-screen, #guide-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+}

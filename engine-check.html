@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twistonaut engine check</title>
+<meta name="claude:search" content="A test bench for the Twistonaut cube game's engine. It shows a 2x2, 3x3 or 4x4 cube unfolded flat, with buttons and a text box to turn it, scramble, undo and redo, and it runs the engine's automatic tests in the browser. Bright flat cube net on a white page.">
+<link rel="stylesheet" href="tests/engine-check.css">
+</head>
+<body>
+<header>
+  <h1>Twistonaut engine check</h1>
+  <p>The cube is unfolded flat, like a cut-open box. The 3D cube comes in Stage 2.</p>
+</header>
+<main>
+  <section class="cube" aria-label="Unfolded cube">
+    <div id="net"></div>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="controls" aria-label="Controls">
+    <div class="row" id="sizes"></div>
+    <div class="row">
+      <button id="scramble" class="main">Scramble</button>
+      <button id="undo">Undo</button>
+      <button id="redo">Redo</button>
+      <button id="start-again">Start again</button>
+    </div>
+    <div id="moves"></div>
+    <form id="type-moves">
+      <label for="typed">Type moves, with spaces between</label>
+      <div class="row">
+        <input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" value="R U R' U'">
+        <button>Turn</button>
+      </div>
+      <p id="message" role="alert"></p>
+    </form>
+  </section>
+  <section class="tests" aria-label="Automatic tests">
+    <h2 id="test-summary">Running the tests…</h2>
+    <details><summary>See every test</summary><ul id="test-list"></ul></details>
+  </section>
+</main>
+<script type="module" src="tests/engine-check.js"></script>
+</body>
+</html>

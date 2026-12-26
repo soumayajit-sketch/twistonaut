@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twistonaut : Soumaya&#39;s Rubik Cube</title>
+<meta name="claude:search" content="Twistonaut is a 3D twisty-cube puzzle game with 2x2, 3x3 and 4x4 cubes, like the classic turning colour cube. A small robot called Zib welcomes you, then you drag layers to turn them, scramble, undo, race a gentle timer and celebrate a solve with confetti. A glossy cube floats in a calm starry sky.">
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="ui/screens.css">
+<link rel="stylesheet" href="ui/coach.css">
+<link rel="stylesheet" href="ui/words.css">
+<link rel="stylesheet" href="ui/challenge.css">
+<link rel="stylesheet" href="ui/prizes.css">
+<link rel="stylesheet" href="ui/parent.css">
+<link rel="stylesheet" href="ui/lab.css">
+</head>
+<body>
+<canvas id="cube" aria-label="The 3D cube. Drag it, or use the buttons and keys."></canvas>
+
+<main id="home-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="home-content">
+    <h1>Twistonaut</h1>
+    <div id="home-guide" class="guide"></div>
+    <div id="home-buttons"><button id="home-levels" class="main big"></button><button id="home-play" class="big"></button><button id="home-daily" class="big"></button><button id="home-challenge" class="big"></button></div>
+    <div id="home-cubes" role="group" aria-label="Choose a cube"></div>
+    <div id="home-more"><button id="home-player"></button><button id="home-prizes"></button><button id="home-report"></button><button id="home-notebook"></button><button id="home-lab"></button><button id="home-settings"></button></div>
+  </div>
+</main>
+
+<main id="map-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel">
+    <div class="panel-top"><button id="map-back"></button><h2 id="map-title"></h2></div>
+    <div id="worlds" class="choices" role="group" aria-label="Worlds"></div>
+    <ol id="levels"></ol>
+    <label class="tick"><input id="play-anything" type="checkbox"> Play anything (open every level)</label>
+  </div>
+</main>
+
+<main id="challenge-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel">
+    <div class="panel-top"><button id="challenge-back"></button><h2>Time Challenge</h2></div>
+    <p>A clock, if you like one. Your goals come only from your own times.</p>
+    <p id="challenge-locked"><b>This opens after the boss of World 1.</b></p>
+    <div id="challenge-cubes" class="choices" role="group" aria-label="Which cube"></div>
+    <ol id="challenge-tests"></ol>
+    <label class="tick"><input id="challenge-anything" type="checkbox"> Play anything (open every level and test)</label>
+  </div>
+</main>
+
+<main id="play-screen" class="screen" hidden>
+  <header>
+    <button id="play-home"></button>
+    <button id="play-map"></button>
+    <button id="play-stop"></button>
+    <div id="sizes" class="choices" role="group" aria-label="Cube size"></div>
+    <button id="play-pause"></button>
+    <button id="play-help"></button>
+    <button id="play-settings"></button>
+  </header>
+  <div class="cube-space">
+    <div id="status">
+      <h2 id="goal"></h2>
+      <p id="counts"><span id="timer" role="timer"></span><span id="turn-count"></span></p>
+      <p id="last-turn"></p>
+    </div>
+    <div id="ready" hidden>
+      <p id="ready-title"></p>
+      <p id="ready-text" aria-live="assertive"></p>
+      <button id="ready-skip" type="button">Skip the breath</button>
+    </div>
+  </div>
+  <p id="words" aria-live="polite" hidden></p>
+  <section id="writer" aria-label="Your sentence" hidden>
+    <p id="writer-draft" aria-live="polite"></p>
+    <div id="writer-signs" role="group" aria-label="Change your sentence"></div>
+    <div id="writer-rows" role="group" aria-label="Take the words of a row"></div>
+    <div id="writer-questions" role="group" aria-label="Check it yourself"></div>
+    <div id="writer-actions"></div>
+  </section>
+  <section id="coach" aria-label="Zib" hidden>
+    <div id="coach-zib"></div>
+    <div id="coach-words">
+      <p id="coach-title"></p>
+      <p id="coach-text" class="bubble" aria-live="polite"></p>
+    </div>
+    <div id="coach-ways" class="choices" role="group" aria-label="Which way to solve it"></div>
+    <div id="coach-buttons"></div>
+    <label id="coach-speed"><span>Slow</span><input type="range" min="1" max="5" aria-label="Speed"><span>Fast</span></label>
+  </section>
+  <nav id="tools" aria-label="Tools"></nav>
+  <aside aria-label="Move buttons">
+    <div id="layers" class="choices" role="group" aria-label="Which layers to turn"></div>
+    <div id="moves"></div>
+    <div id="whole-cube" role="group" aria-label="Turn the whole cube"></div>
+  </aside>
+</main>
+
+<main id="review-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <section id="clip" aria-label="Replay">
+    <p id="clip-words"><span id="clip-title"></span><b id="clip-move" aria-live="off"></b><span id="clip-count"></span></p>
+    <div id="clip-line">
+      <div id="clip-stages" aria-hidden="true"></div>
+      <input id="clip-place" type="range" min="0" step="1" aria-label="Place in the game">
+      <div id="clip-marks"></div>
+    </div>
+    <div id="clip-tools">
+      <div id="clip-buttons"></div>
+      <label id="clip-speed-box"><span>Slow</span><input id="clip-speed" type="range" min="1" max="5" aria-label="Speed"><span>Fast</span></label>
+    </div>
+  </section>
+  <div class="panel" id="review-panel">
+    <div class="panel-top"><button id="review-back"></button><h2 id="review-title"></h2></div>
+    <div id="review-content"></div>
+  </div>
+</main>
+
+<main id="prizes-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel">
+    <div class="panel-top"><button id="prizes-back"></button><h2>My prizes</h2></div>
+    <p>Everything here comes from playing, and you keep it for good.</p>
+    <section>
+      <h3>Themes for your cube</h3>
+      <ul id="theme-list"></ul>
+      <p class="quiet">What Zib calls these colours:</p>
+      <ul id="theme-words"></ul>
+    </section>
+    <section>
+      <h3>Badges <span id="badge-count" class="quiet"></span></h3>
+      <ul id="badge-list"></ul>
+    </section>
+  </div>
+</main>
+
+<main id="lab-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel">
+    <div class="panel-top"><button id="lab-back"></button><h2>Builder's Lab</h2></div>
+    <div id="lab-guide" class="guide"></div>
+    <p>The game is made of files, and the ones in the folder <code>my-stuff</code> are yours. Right-click one, open it with a text editor such as Notepad, change something, and save it. Then press "Look at my files again".</p>
+    <p id="lab-note" class="quiet" hidden>To change the files, run the game on your own computer.</p>
+    <div id="lab-top" class="answers"><button id="lab-missions" class="main"></button><button id="lab-how"></button><button id="lab-reload"></button></div>
+    <section>
+      <h3><label for="lab-moves">Try some moves on a solved cube</label></h3>
+      <div id="lab-try">
+        <input id="lab-moves" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div id="lab-sizes" class="choices" role="group" aria-label="Which cube"></div>
+        <button id="lab-try-button"></button>
+      </div>
+      <p id="lab-answer" role="status"></p>
+    </section>
+    <section>
+      <h3>Your files</h3>
+      <ul id="lab-files"></ul>
+    </section>
+  </div>
+</main>
+
+<main id="guide-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel" id="guide-panel">
+    <div class="panel-top"><button id="guide-back"></button><h2 id="guide-title"></h2></div>
+    <div id="guide-content"></div>
+  </div>
+</main>
+
+<main id="parent-screen" class="screen" hidden>
+  <div class="panel" id="parent-panel">
+    <div class="panel-top"><button id="parent-back"></button><h2>For a parent</h2></div>
+    <div id="parent-tools">
+      <div id="parent-periods" class="choices" role="group" aria-label="How far back"></div>
+      <button id="parent-print" class="main"></button>
+    </div>
+    <p id="parent-note" class="quiet" hidden>To print this page, run the game on your own computer.</p>
+    <article id="parent-sheet"></article>
+  </div>
+</main>
+
+<main id="report-screen" class="screen" hidden>
+  <div class="panel" id="report-panel">
+    <div class="panel-top"><button id="report-back"></button><h2 id="report-title"></h2></div>
+    <p id="report-kept" class="quiet" hidden></p>
+    <div id="report-filters">
+      <div id="report-periods" class="choices" role="group" aria-label="How far back"></div>
+      <label>Puzzle <select id="report-kind"></select></label>
+      <button id="report-parent"></button>
+    </div>
+    <div id="report-content"></div>
+  </div>
+</main>
+
+<main id="notebook-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel">
+    <div class="panel-top"><button id="notebook-back"></button><h2>Sentence notebook</h2></div>
+    <p id="notebook-empty">No sentences yet. The ones you write in the Free Writer, the last level of the Word Cube, will be kept here.</p>
+    <ul id="notebook-list" class="game-list"></ul>
+    <button id="notebook-write" class="main"></button>
+  </div>
+</main>
+
+<main id="settings-screen" class="screen" hidden>
+  <div class="cube-space"></div>
+  <div class="panel">
+    <div class="panel-top"><button id="settings-back"></button><h2>Settings</h2></div>
+    <section>
+      <h3>Cube</h3>
+      <button id="settings-colours"></button>
+      <p id="signs-label">Signs on the stickers, if colours are hard to tell apart</p>
+      <div id="signs" class="choices" role="group" aria-labelledby="signs-label"></div>
+      <label for="speed">Turning speed</label>
+      <div class="slider"><span>Slow</span><input id="speed" type="range" min="1" max="10"><span>Fast</span></div>
+      <label class="tick"><input id="showTimer" type="checkbox"> Show the timer</label>
+      <label class="tick"><input id="timeSounds" type="checkbox"> Soft sounds near the end of a timed test</label>
+    </section>
+    <section>
+      <h3>Sound</h3>
+      <label for="soundVolume">Clicks and tunes</label>
+      <div class="slider"><span>Off</span><input id="soundVolume" type="range" min="0" max="10"><span>Loud</span></div>
+      <label class="tick"><input id="musicOn" type="checkbox"> Play space music</label>
+      <label for="musicVolume">Music</label>
+      <div class="slider"><span>Off</span><input id="musicVolume" type="range" min="0" max="10"><span>Loud</span></div>
+    </section>
+    <section>
+      <h3>Picture</h3>
+      <p id="text-size-label">Text size</p>
+      <div id="textSize" class="choices" role="group" aria-labelledby="text-size-label"></div>
+      <label class="tick"><input id="lessMovement" type="checkbox"> Less movement (no confetti or spinning)</label>
+      <label class="tick"><input id="lowGraphics" type="checkbox"> Low graphics (if the cube is not smooth)</label>
+    </section>
+    <section>
+      <h3>For a parent: backups</h3>
+      <p>Everything is saved in this browser only. A backup file keeps a safe copy of one player: cubes, stars and every game.</p>
+      <p id="backup-last"></p>
+      <p id="backup-note" hidden>To save a backup file, run the game on your own computer.</p>
+      <div class="answers"><button id="backup-save"></button><button id="backup-open"></button></div>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      <p id="backup-message" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<p id="notice" role="status" hidden></p>
+
+<dialog id="help-card" aria-labelledby="help-title">
+  <h2 id="help-title" tabindex="-1" autofocus>How to turn the cube</h2>
+  <ul class="help-list">
+    <li><b>Drag a sticker</b> to turn its layer.</li>
+    <li><b>Drag the sky</b> to look around the cube.</li>
+    <li><b>Scroll or pinch</b> to zoom.</li>
+    <li><b>Hint</b> starts with a question. You choose how much more Zib tells you.</li>
+  </ul>
+  <h3>Reading a move</h3>
+  <ul class="help-list">
+    <li><b>R</b> turns the right side clockwise, as if you were looking straight at it.</li>
+    <li><b>R'</b> turns it the other way.</li>
+    <li><b>R2</b> turns it twice.</li>
+    <li>U is always the side on top right now, and F is always the side facing you.</li>
+  </ul>
+  <h3>Keys</h3>
+  <dl id="key-map"></dl>
+  <form method="dialog"><button class="main">Got it</button></form>
+</dialog>
+
+<dialog id="pause-card" aria-labelledby="pause-title">
+  <h2 id="pause-title">Paused</h2>
+  <div id="pause-guide" class="guide"></div>
+  <form method="dialog" class="stack">
+    <button class="main big" value="play" autofocus>Keep playing</button>
+    <button value="review" id="pause-review">Look back at my turns</button>
+    <button value="help">Help</button>
+    <button value="settings">Settings</button>
+    <button value="home">Home</button>
+  </form>
+</dialog>
+
+<dialog id="solved-card" class="wide" aria-labelledby="solved-title">
+  <h2 id="solved-title">You solved it!</h2>
+  <div id="solved-guide" class="guide"></div>
+  <p id="solved-numbers"></p>
+  <div id="solved-news" class="news" hidden></div>
+  <div id="solved-score" class="scorecard"></div>
+  <form method="dialog" class="answers">
+    <button class="main" value="again" autofocus>Mix a new one</button>
+    <button value="review">Look back at my turns</button>
+    <button value="stay">Stay here</button>
+    <button value="home">Home</button>
+  </form>
+</dialog>
+
+<dialog id="level-card" aria-labelledby="level-title">
+  <h2 id="level-title"></h2>
+  <p id="level-goal"></p>
+  <div id="level-stars"></div>
+  <ul id="star-rules" class="star-rules">
+    <li><b>1 star</b> You finish it.</li>
+    <li><b>2 stars</b> You use at most one arrow from Zib.</li>
+    <li><b>3 stars</b> You use no arrows, and reach the turn target.</li>
+  </ul>
+  <label id="real-box" class="tick"><input id="real-stickers" type="checkbox"> <span><b>Real stickers.</b> The texts turn with their boxes, and must stand up straight at the end. That is a lot harder!</span></label>
+  <form method="dialog" class="stack" id="level-buttons"></form>
+</dialog>
+
+<dialog id="done-card" class="wide" aria-labelledby="done-title">
+  <h2 id="done-title"></h2>
+  <div id="done-stars"></div>
+  <div id="done-guide" class="guide"></div>
+  <p id="done-numbers"></p>
+  <p id="done-tip"></p>
+  <div id="done-news" class="news" hidden></div>
+  <div id="done-score" class="scorecard"></div>
+  <form method="dialog" class="answers" id="done-buttons"></form>
+</dialog>
+
+<dialog id="rules-card" aria-labelledby="rules-title">
+  <h2 id="rules-title" tabindex="-1" autofocus></h2>
+  <div id="rules-puzzles" role="group" aria-label="Which puzzle"></div>
+  <p id="rules-goal"></p>
+  <ul id="rules-list" class="help-list"></ul>
+  <label id="time-sounds-box" class="tick"><input id="time-sounds" type="checkbox"> Soft sounds near the end</label>
+  <form method="dialog" class="answers">
+    <button class="main big" value="start">Start</button>
+    <button class="big" value="breath">One slow breath first</button>
+    <button value="no">Not now</button>
+  </form>
+</dialog>
+
+<dialog id="result-card" class="wide" aria-labelledby="result-title">
+  <h2 id="result-title" tabindex="-1" autofocus></h2>
+  <div id="result-guide" class="guide"></div>
+  <p id="result-numbers"></p>
+  <ol id="result-rounds"></ol>
+  <div id="result-notes"></div>
+  <div id="result-news" class="news" hidden></div>
+  <div id="result-score" class="scorecard"></div>
+  <form method="dialog" class="answers">
+    <button class="main" value="again">Another go</button>
+    <button value="calm" id="result-calm">Play it without a clock</button>
+    <button value="review" id="result-review">Look back at my turns</button>
+    <button value="other">Other tests</button>
+  </form>
+</dialog>
+
+<dialog id="daily-card" aria-labelledby="daily-title">
+  <h2 id="daily-title">Daily puzzle</h2>
+  <p id="daily-date" class="quiet"></p>
+  <div id="daily-guide" class="guide"></div>
+  <p id="daily-goal"></p>
+  <p id="daily-text"></p>
+  <p id="daily-count"></p>
+  <form method="dialog" class="answers" id="daily-buttons"></form>
+</dialog>
+
+<dialog id="break-card" aria-labelledby="break-title">
+  <h2 id="break-title" tabindex="-1" autofocus>Time for a little break?</h2>
+  <div id="break-guide" class="guide"></div>
+  <p id="break-text"></p>
+  <form method="dialog" class="answers">
+    <button class="main" value="rest">Yes, a break</button>
+    <button value="more">A little more</button>
+  </form>
+</dialog>
+
+<dialog id="player-card" aria-labelledby="player-title">
+  <h2 id="player-title">Who is playing?</h2>
+  <ul id="player-list"></ul>
+  <form id="player-rename"><label for="player-name">Your name</label><div class="answers"><input id="player-name" type="text" autocomplete="off"><button>Change name</button></div></form>
+  <form id="player-add"><label for="new-player-name">New player</label><div class="answers"><input id="new-player-name" type="text" autocomplete="off"><button>Add player</button></div></form>
+  <p class="quiet">Every player has their own cubes, stars and games. A first name or a nickname is enough.</p>
+  <form method="dialog"><button class="main" autofocus>Done</button></form>
+</dialog>
+
+<dialog id="ask-card" aria-labelledby="ask-title">
+  <h2 id="ask-title"></h2>
+  <p id="ask-text"></p>
+  <form method="dialog" class="answers">
+    <button value="no" id="ask-no" autofocus></button>
+    <button value="yes" class="main" id="ask-yes"></button>
+  </form>
+</dialog>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

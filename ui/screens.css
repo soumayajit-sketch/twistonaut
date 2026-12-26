@@ -1,0 +1,177 @@
+/* Where things go on each screen. The cube is drawn behind them, in the middle
+   of whichever .cube-space is showing. */
+.screen { position: fixed; inset: 0; padding: 14px; gap: 12px; pointer-events: none; display: grid; }
+.screen > * { pointer-events: auto; }
+.screen > .cube-space { pointer-events: none; }
+#notice {
+  position: fixed; left: 50%; bottom: 90px; translate: -50% 0; margin: 0; padding: 12px 20px; width: max-content;
+  max-width: calc(100vw - 32px); border-radius: 18px; background: #f1edff; color: #1c1740; font-weight: 500; z-index: 5;
+}
+
+/* Home */
+#home-screen { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); padding: 24px clamp(16px, 5vw, 80px); }
+#home-screen .cube-space { grid-area: 1 / 2; }
+.home-content { grid-area: 1 / 1; align-self: center; display: grid; gap: 18px; justify-items: start; max-height: 100%; overflow-y: auto; padding: 6px; }
+.home-content h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 0; }
+#home-buttons { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#home-buttons button { padding: 0 10px; font-size: 1.1rem; }
+#home-cubes { justify-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#home-cubes.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#home-cubes.four .cube-card { padding: 10px min(10px, 1.6vw); }
+#home-cubes.four .name { font-size: min(1rem, 3.9vw); }
+#layers button:nth-last-child(n + 4), #layers button:nth-last-child(n + 4) ~ button { padding: 0 6px; font-size: min(.92rem, 15px); } /* Four buttons, on the 5x5. */
+.cube-card { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; padding: 14px; text-align: left; background: var(--card); border-radius: 20px; }
+.cube-card .size { font-size: 1.6rem; font-weight: 700; }
+.cube-card .progress { font-size: .9rem; font-weight: 400; color: var(--quiet-ink); }
+
+/* Play */
+#play-screen { grid-template: "top side" auto "space side" minmax(0, 1fr) "words side" auto "coach side" auto "tools side" auto / minmax(0, 1fr) 312px; }
+#play-screen.watching { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "space" "words" "coach" "tools"; }
+#play-screen.watching aside, #play-screen.watching nav { display: none; }
+#play-screen .cube-space { grid-area: space; padding-left: 4px; text-shadow: 0 1px 6px #141338; }
+header { grid-area: top; display: flex; align-items: center; gap: 8px; justify-self: start; max-width: 100%; }
+nav { grid-area: tools; justify-self: center; display: flex; gap: 8px; background: var(--card); padding: 8px; border-radius: 22px; }
+aside { grid-area: side; align-self: center; max-height: 100%; overflow-y: auto; background: var(--card); border-radius: 26px; padding: 14px; display: grid; gap: 12px; }
+/* Zib's bar. Its height stays the same while the words change, so the cube does not jump. */
+#coach {
+  grid-area: coach; justify-self: center; width: min(100%, 760px); min-height: 142px; background: var(--card); border-radius: 26px;
+  padding: 12px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; align-content: center; align-items: center;
+}
+#coach .zib { width: 74px; height: 80px; display: block; }
+#coach-zib { grid-row: span 2; }
+#coach-title { margin: 0 0 4px 2px; color: var(--quiet-ink); font-size: .92rem; }
+#coach-text { padding: 9px 14px; }
+#coach-text b { font-size: 1.2em; margin-right: 6px; }
+#coach-ways, #coach-speed, #coach-buttons { grid-column: 2; }
+#coach-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+#coach-ways { justify-self: start; white-space: nowrap; background: #17132fcc; }
+#coach-speed { display: flex; gap: 10px; align-items: center; }
+#coach-speed input { max-width: 220px; min-height: 30px; }
+#coach.thinking .zib-star { animation: think .8s ease-in-out infinite alternate; transform-origin: 60px 12px; }
+.less-movement #coach.thinking .zib-star { animation: none; }
+@keyframes think { from { transform: scale(.8); } to { transform: scale(1.25) rotate(20deg); } }
+#goal { margin: 0; font-size: 1.35rem; }
+#counts { margin: 0; display: flex; flex-wrap: wrap; gap: 0 14px; color: var(--quiet-ink); font-variant-numeric: tabular-nums; }
+#last-turn { margin: 2px 0 0; min-height: 1.4em; font-size: 1.5rem; font-weight: 700; color: var(--star); }
+#moves { display: grid; gap: 7px; }
+aside .choices button { font-size: min(1rem, 18px); padding: 0 8px; }
+.move-row { display: grid; grid-template-columns: 74px repeat(3, 1fr); gap: 7px; align-items: center; }
+.move-row span { color: var(--quiet-ink); font-size: .95rem; }
+.move { padding: 0; font-size: 1.1rem; }
+#whole-cube { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+
+/* Settings and the map */
+#settings-screen, #map-screen, #notebook-screen, #challenge-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+#settings-screen .cube-space, #map-screen .cube-space, #notebook-screen .cube-space, #challenge-screen .cube-space { grid-area: 1 / 1; }
+.panel { grid-area: 1 / 2; max-height: 100%; overflow-y: auto; background: #251f45; border-radius: 26px; padding: 20px 24px; align-self: center; }
+.panel-top { display: flex; align-items: center; gap: 16px; }
+.panel-top h2 { margin: 0; }
+.panel-top button { flex-shrink: 0; }
+.panel section { padding: 6px 0 10px; }
+.panel .slider { margin: 4px 0 8px; }
+.panel p { margin: 6px 0 10px; }
+
+#levels { list-style: none; margin: 16px 0 8px; padding: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.level { width: 100%; min-height: 74px; justify-content: flex-start; text-align: left; gap: 12px; border-radius: 18px; padding: 8px 14px; }
+.level .number { font-size: 1.5rem; font-weight: 700; min-width: 1.1em; text-align: center; }
+.level .words { display: grid; gap: 3px; }
+.level .state { display: flex; align-items: center; gap: 5px; font-size: .88rem; font-weight: 400; color: var(--quiet-ink); }
+.level.next { outline: 3px solid var(--star); }
+.level .state svg { width: 15px; height: 15px; }
+.stars { display: inline-flex; gap: 3px; }
+.stars svg { width: 20px; height: 20px; stroke: var(--star); stroke-width: 1.6; }
+.stars svg.on { fill: var(--star); }
+#level-stars .stars svg, #done-stars .stars svg { width: 44px; height: 44px; }
+.star-rules { list-style: none; margin: 14px 0 0; padding: 0; color: var(--quiet-ink); }
+.star-rules li { display: grid; grid-template-columns: 68px 1fr; gap: 6px; }
+.star-rules b { color: var(--ink); }
+#level-goal { margin: 0 0 12px; font-size: 1.1rem; }
+#done-numbers { font-size: 1.4rem; font-weight: 700; color: var(--star); margin: 14px 0 0; }
+#done-tip { margin: 4px 0 0; }
+
+/* A narrow window: the tools get closer together. Where only the icons fit, the words stay for screen readers. */
+@media (max-width: 1200px) and (orientation: landscape) {
+  nav { gap: 5px; padding: 6px; }
+  nav button { padding: 0 9px; gap: 5px; font-size: min(.92rem, 1.5vw); white-space: nowrap; }
+  /* With a fourth cube, the names of the buttons at the top have no space. */
+  header:has(#sizes:not([hidden]) > :nth-child(4)) > button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 960px) and (orientation: landscape) {
+  header > button span, nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Tall screens, such as phones and upright tablets: buttons go below the cube. */
+@media (max-width: 820px) and (orientation: portrait) {
+  .screen { padding: 10px; gap: 8px; }
+  #home-screen { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); padding: 10px 16px 20px; }
+  #home-screen .cube-space { grid-area: 1 / 1; }
+  .home-content { grid-area: 2 / 1; gap: 12px; }
+  #home-screen #home-more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #home-screen #home-more button { font-size: min(.82rem, 15px); padding: 0 3px; gap: 4px; }
+  #home-more svg { width: 18px; height: 18px; }
+  #settings-screen, #map-screen, #notebook-screen, #challenge-screen { grid-template-columns: minmax(0, 1fr); }
+  .panel { grid-area: 1 / 1; padding: 16px; }
+  #play-screen { grid-template: "top" auto "space" minmax(0, 1fr) "words" auto "coach" auto "tools" auto "side" auto / minmax(0, 1fr); }
+  #coach { min-height: 128px; padding: 10px; gap: 6px 8px; }
+  #coach .zib { width: 48px; height: 52px; }
+  #coach-zib { grid-row: auto; }
+  #coach-ways, #coach-speed, #coach-buttons { grid-column: 1 / -1; }
+  #coach-text { font-size: .95rem; line-height: 1.35; }
+  #coach-buttons button { flex: 1 1 auto; min-height: 42px; padding: 0 10px; font-size: .92rem; }
+  header { gap: 6px; justify-self: stretch; }
+  header > button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  header > button { padding: 0 12px; }
+  #sizes { flex: 1; }
+  .choices button { padding: 0 6px; }
+  #worlds { flex-wrap: wrap; }
+  #worlds button { flex: 1 1 40%; }
+  #challenge-cubes button { flex-basis: auto; }
+  nav { justify-self: stretch; }
+  nav button { flex: 1 1 auto; min-width: 36px; flex-direction: column; gap: 2px; padding: 5px 2px; font-size: min(.76rem, max(12.2px, 1.9vw)); white-space: nowrap; }
+  aside { padding: 10px; gap: 8px; border-radius: 22px; }
+  #moves { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .move-row { grid-template-columns: 1fr; gap: 5px; }
+  .move-row span { text-align: center; font-size: .85rem; }
+  .move { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  #play-help { display: none; } /* Help is also on the Pause card. */
+  nav { gap: 3px; padding: 4px; }
+  .zib { width: 78px; height: 85px; }
+  .cube-card { padding: 10px; }
+  #home-buttons button { font-size: 1rem; min-height: 50px; gap: 6px; }
+  /* In a level the top row has free space, so the goal goes there and leaves the cube alone. */
+  .in-level #status { position: fixed; top: 10px; left: 172px; right: 10px; }
+  .in-level #goal { font-size: min(1rem, 17px); line-height: 1.2; }
+  .in-level #counts { font-size: min(.88rem, 15px); }
+  .in-level #last-turn { position: fixed; top: 66px; left: 16px; }
+  .level { padding: 8px; gap: 8px; }
+  dl { grid-template-columns: 1fr; gap: 4px; }
+  dt { max-width: none; }
+  dd { margin-bottom: 10px; }
+}
+/* Short, wide screens, such as a phone on its side. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .screen { padding: 8px; gap: 6px; }
+  .home-content { gap: 8px; }
+  .home-content h1 { font-size: 1.8rem; }
+  #home-screen .zib { width: 54px; height: 58px; }
+  #play-screen { grid-template-columns: minmax(0, 1fr) 264px; }
+  header > button span, nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #home-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #home-buttons button { min-height: 50px; font-size: .92rem; line-height: 1.2; }
+  #home-buttons svg { display: none; }
+  .cube-card { padding: 8px 14px; }
+  #home-screen #home-more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #home-screen #home-more button { font-size: .86rem; padding: 0 4px; gap: 4px; min-height: 38px; }
+  .in-level #status { position: fixed; top: 8px; left: 236px; right: 290px; }
+  .in-level #goal { font-size: 1rem; line-height: 1.2; }
+  .in-level #last-turn { position: fixed; top: 58px; left: 14px; }
+  #coach { min-height: 0; padding: 6px 10px; gap: 4px 10px; }
+  #coach .zib { width: 40px; height: 44px; }
+  #coach-title { display: none; }
+  #coach-text { font-size: .88rem; line-height: 1.3; padding: 6px 10px; }
+  #coach-buttons button { min-height: 38px; font-size: .88rem; }
+  aside { align-self: stretch; padding: 8px; gap: 6px; align-content: start; }
+  aside button { min-height: 38px; }
+  #moves, .move-row { gap: 5px; }
+}

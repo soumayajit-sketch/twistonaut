@@ -1,0 +1,56 @@
+/* My prizes, the news about them, and the daily puzzle. */
+#prizes-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 600px); }
+#prizes-screen .cube-space { grid-area: 1 / 1; }
+#theme-list, #badge-list, #theme-words { list-style: none; margin: 0; padding: 0; }
+#theme-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr)); gap: 10px; padding: 4px; }
+#theme-list li { display: grid; }
+.theme { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; padding: 12px; border-radius: 18px; text-align: left; }
+div.theme { background: #17132f; }
+.theme b { font-size: 1.1rem; }
+.theme .state { display: flex; align-items: flex-start; gap: 6px; font-size: .9rem; font-weight: 400; color: var(--quiet-ink); }
+.theme .state svg { width: 17px; height: 17px; margin-top: 2px; }
+.theme[aria-pressed=true] { outline: 3px solid var(--star); }
+.theme[aria-pressed=true] .state { color: var(--ink); }
+.theme[aria-pressed=true]:focus-visible { outline-offset: 5px; outline-width: 4px; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px; border-radius: 9px; width: 100%; max-width: 190px; }
+.swatches i { height: 24px; border-radius: 5px; }
+#theme-words { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+#theme-words li { display: flex; align-items: center; gap: 7px; }
+#theme-words i { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 1px #0006; }
+#badge-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
+.badge { display: flex; gap: 12px; align-items: center; background: #17132f; border-radius: 18px; padding: 10px 12px; }
+.badge .words { display: grid; }
+.badge .words span { font-size: .9rem; color: var(--quiet-ink); }
+.badge .words .state { color: var(--ink); }
+.medal { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed #8d83b5; color: var(--quiet-ink); }
+.medal svg { width: 26px; height: 26px; }
+.badge.earned { background: var(--button); }
+.badge.earned .medal, .news .medal { background: var(--star); color: var(--on-star); border: 3px solid #fff3cf; }
+
+.news { display: grid; gap: 8px; margin: 14px 0 4px; }
+.news p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #17132f; border-radius: 16px; padding: 8px 14px; min-height: 52px; }
+.news .medal { width: 38px; height: 38px; }
+.news .medal svg { width: 20px; height: 20px; }
+.news > p > svg { color: var(--star); }
+.news .swatches { width: 130px; }
+.news button:disabled { opacity: 1; background: none; }
+
+#daily-date { margin: 0 0 12px; }
+#daily-goal { font-size: 1.15rem; font-weight: 600; margin: 16px 0 6px; }
+#daily-text, #daily-count { margin: 6px 0; }
+#break-text { margin: 14px 0 0; }
+#settings-colours { margin: 4px 0; }
+.panel .choices { background: #17132f; margin-bottom: 14px; }
+/* With larger text a row of choices may need two lines. */
+#signs, #textSize, #worlds, #parent-periods, #report-periods { flex-wrap: wrap; }
+#signs button, #textSize button, #worlds button, #parent-periods button, #report-periods button { flex: 1 1 auto; }
+.bests td { color: var(--quiet-ink); }
+.bests td b { color: var(--ink); }
+
+@media (max-width: 820px) and (orientation: portrait) {
+  #prizes-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: 26vh minmax(0, 1fr); }
+  #prizes-screen .panel { grid-area: 2 / 1; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #prizes-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+}

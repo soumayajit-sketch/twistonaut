@@ -1,0 +1,33 @@
+/* The one-page report for a parent: a white sheet on the screen and on paper. */
+#parent-screen { grid-template-columns: minmax(0, 860px); justify-content: center; }
+#parent-panel { grid-area: 1 / 1; align-self: start; }
+#parent-tools { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin: 14px 0; }
+#parent-sheet { background: #fff; color: #1d1a2b; border-radius: 12px; padding: 28px 32px; line-height: 1.45; }
+#parent-sheet h3 { margin: 0; font-size: 1.45rem; }
+#parent-sheet h4 { margin: 14px 0 4px; font-size: 1.05rem; color: #46318f; border-bottom: 2px solid #ddd6f3; padding-bottom: 3px; }
+#parent-sheet p { margin: 4px 0; }
+#parent-sheet ul { margin: 4px 0; padding-left: 20px; }
+#parent-sheet li { margin: 3px 0; }
+#parent-sheet section { padding: 0; }
+.sheet-dates, #parent-sheet .sheet-note { color: #55506b; }
+#parent-sheet .sheet-note { font-size: .86rem; margin-top: 16px; }
+.sheet-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.sheet-facts div { flex: 1 1 110px; display: grid; background: #f3f0fb; border-radius: 10px; padding: 8px 12px; }
+.sheet-facts b { font-size: 1.25rem; }
+.sheet-facts span { font-size: .88rem; color: #55506b; }
+@media (max-width: 820px) {
+  #parent-sheet { padding: 18px 16px; }
+}
+
+@page { size: A4; margin: 14mm; }
+@media print {
+  html { font-size: 11pt !important; }
+  html, body { height: auto; overflow: visible; background: #fff; }
+  body > :not(#parent-screen) { display: none !important; }
+  #parent-screen { position: static; display: block; padding: 0; }
+  #parent-panel { background: none; padding: 0; max-height: none; overflow: visible; }
+  .panel-top, #parent-tools, #parent-note { display: none !important; }
+  #parent-sheet { padding: 0; border-radius: 0; }
+  #parent-sheet section { break-inside: avoid; }
+  .sheet-facts div { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
